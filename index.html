@@ -1,0 +1,722 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>31 декабря — приглашение</title>
+<meta name="description" content="Приглашение на свидание 31 декабря и план на целый январь вдвоём.">
+<style>
+  :root{
+    --ink:#0b1320;
+    --ink-2:#101c2c;
+    --ink-3:#18273a;
+    --cream:#f8f2e6;
+    --cream-2:#e9dfcd;
+    --muted:#9fb0c2;
+    --gold:#e6b567;
+    --gold-2:#f6d9a4;
+    --wine:#8c2f38;
+    --pine:#2c5a49;
+    --line:rgba(230,181,103,.22);
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #1b2c42 0%, transparent 60%),
+      radial-gradient(900px 600px at 100% 30%, rgba(140,47,56,.16) 0%, transparent 65%),
+      radial-gradient(800px 700px at 0% 70%, rgba(44,90,73,.18) 0%, transparent 60%),
+      var(--ink);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  a{color:var(--gold-2)}
+  ::selection{background:rgba(230,181,103,.3);color:#fff}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+  .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+  .narrow{width:min(720px,100% - 2.5rem);margin-inline:auto}
+
+  /* ---------- nav ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:blur(14px);
+    background:rgba(11,19,32,.72);
+    border-bottom:1px solid rgba(230,181,103,.12);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:56px}
+  .brand{font-family:var(--serif);font-size:1rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);text-decoration:none}
+  .topnav{display:flex;gap:1.35rem;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+  .topnav a{color:var(--muted);text-decoration:none;padding:.25rem 0;border-bottom:1px solid transparent;transition:.2s}
+  .topnav a:hover{color:var(--cream);border-bottom-color:var(--gold)}
+  @media (max-width:640px){.topnav{display:none}}
+
+  /* ---------- garland ---------- */
+  .garland{position:relative;height:64px;margin-top:56px;pointer-events:none}
+  .garland svg{position:absolute;inset:0;width:100%;height:100%}
+  .bulb{animation:glow 3.4s ease-in-out infinite}
+  .bulb:nth-of-type(2n){animation-delay:.7s}
+  .bulb:nth-of-type(3n){animation-delay:1.4s}
+  .bulb:nth-of-type(4n){animation-delay:2.1s}
+  @keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:min(100svh,900px);display:grid;place-items:center;overflow:hidden;padding:2rem 0 4rem}
+  #snow{position:absolute;inset:0;width:100%;height:100%}
+  .hero-inner{position:relative;text-align:center;padding-block:1rem}
+  .kicker{
+    font-size:.76rem;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 1.6rem;
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(3.4rem,13vw,8.5rem);
+    line-height:.92;letter-spacing:-.035em;
+    margin:0 0 .35rem;
+  }
+  .hero h1 .thin{display:block;font-size:.28em;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem;font-family:var(--sans)}
+  .hero-sub{
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.1rem,2.4vw,1.5rem);
+    color:var(--cream-2);max-width:32ch;margin:1.4rem auto 0;line-height:1.5;
+  }
+  .countdown{display:flex;justify-content:center;gap:clamp(.5rem,2.5vw,1.6rem);margin:2.6rem 0 0;flex-wrap:wrap}
+  .cd{min-width:74px;padding:.7rem .5rem;border:1px solid var(--line);border-radius:10px;background:rgba(16,28,44,.5)}
+  .cd b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.3rem);font-weight:400;color:var(--gold-2);font-variant-numeric:tabular-nums;line-height:1.1}
+  .cd span{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
+  .scroll-hint{margin-top:3rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  .section{padding-block:clamp(4rem,9vw,7rem);position:relative}
+  .section+.section{border-top:1px solid rgba(230,181,103,.1)}
+  .eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 1.1rem}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1rem}
+  .lede{color:var(--cream-2);max-width:60ch;margin:0}
+  .lede+.lede{margin-top:.9rem}
+
+  /* ---------- ticket ---------- */
+  .ticket{
+    position:relative;margin-top:2.6rem;
+    background:linear-gradient(160deg,#fbf5e9,#efe3cd 70%);
+    color:#1a2431;border-radius:var(--r);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(230,181,103,.5);
+    padding:clamp(1.6rem,4vw,3rem);
+    overflow:hidden;
+  }
+  .ticket::before,.ticket::after{
+    content:"";position:absolute;width:26px;height:26px;background:var(--ink);border-radius:50%;
+    top:var(--notch,50%);transform:translateY(-50%);
+  }
+  .ticket::before{left:-13px}
+  .ticket::after{right:-13px}
+  .ticket-kicker{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--wine);margin:0 0 .9rem}
+  .ticket-title{font-family:var(--serif);font-size:clamp(2.2rem,7vw,4rem);line-height:1;letter-spacing:-.03em;margin:0}
+
+  .ticket-title small{display:block;font-size:.3em;letter-spacing:.2em;text-transform:uppercase;color:#5d6577;font-family:var(--sans);margin-top:.9rem}
+  .perf{border-top:1px dashed rgba(26,36,49,.28);margin:1.8rem 0;position:relative}
+  .perf::before,.perf::after{content:"";position:absolute;top:-4px;width:7px;height:7px;border-radius:50%;background:#1a2431;opacity:.35}
+  .perf::before{left:0}
+  .perf::after{right:0}
+  .ticket dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.4rem 2rem;margin:0}
+  .ticket dt{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);margin-bottom:.4rem}
+  .ticket dd{margin:0;font-family:var(--serif);font-size:1.06rem;line-height:1.45}
+  .blank{border-bottom:2px dotted rgba(140,47,56,.5);padding:0 .1em}
+  .hint{display:block;font-family:var(--sans);font-size:.76rem;color:#6b7385;margin-top:.3rem;letter-spacing:0}
+  .ticket-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem;align-items:center}
+  .btn{
+    font:inherit;font-size:.9rem;letter-spacing:.06em;cursor:pointer;
+    padding:.85rem 1.6rem;border-radius:999px;border:1px solid transparent;
+    text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:.2s;
+  }
+  .btn-solid{background:var(--wine);color:#fff5ea;box-shadow:0 12px 26px -14px rgba(140,47,56,.9)}
+  .btn-solid:hover{background:#a2363f;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;border-color:rgba(26,36,49,.3);color:#1a2431}
+  .btn-ghost:hover{background:rgba(26,36,49,.06)}
+  .ticket-note{
+    margin:0;font-size:.9rem;color:var(--wine);font-family:var(--serif);font-style:italic;
+    max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease,margin .4s;
+  }
+  .ticket-note.on{max-height:120px;opacity:1;margin:.2rem 0 0;flex-basis:100%}
+
+  /* ---------- timeline ---------- */
+  .tl{list-style:none;margin:2.8rem 0 0;padding:0;position:relative}
+  .tl::before{content:"";position:absolute;left:7px;top:.6rem;bottom:.6rem;width:1px;background:linear-gradient(var(--gold),rgba(230,181,103,.08))}
+  .tl li{position:relative;padding:0 0 2.1rem 2.4rem}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{
+    content:"";position:absolute;left:0;top:.55rem;width:15px;height:15px;border-radius:50%;
+    background:var(--ink);border:1px solid var(--gold);box-shadow:0 0 0 4px rgba(11,19,32,1),0 0 18px rgba(230,181,103,.45);
+  }
+  .tl time{display:block;font-size:.78rem;letter-spacing:.18em;color:var(--gold);margin-bottom:.25rem;font-variant-numeric:tabular-nums}
+  .tl h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin:0 0 .3rem}
+  .tl p{margin:0;color:var(--muted);max-width:56ch;font-size:.95rem}
+  .tl .todo{color:var(--gold-2);border-bottom:1px dotted rgba(246,217,164,.6);white-space:nowrap}
+
+  /* ---------- january ---------- */
+  .board{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;margin-top:2.6rem;align-items:start}
+  @media (max-width:880px){.board{grid-template-columns:1fr}}
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+  .chip{
+    font:inherit;font-size:.8rem;letter-spacing:.04em;cursor:pointer;
+    padding:.45rem 1rem;border-radius:999px;border:1px solid rgba(230,181,103,.28);
+    background:transparent;color:var(--muted);transition:.2s;
+  }
+  .chip:hover{color:var(--cream);border-color:rgba(230,181,103,.6)}
+  .chip[aria-pressed="true"]{background:rgba(230,181,103,.14);color:var(--gold-2);border-color:var(--gold)}
+  .progress{display:flex;align-items:center;gap:.8rem;font-size:.8rem;color:var(--muted);margin-bottom:1.2rem}
+  .bar{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine),var(--gold));transition:width .4s}
+
+  .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .dow{margin-bottom:.5rem}
+  .dow span{text-align:center;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .day{
+    position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;padding:2px;border-radius:9px;border:1px solid transparent;background:rgba(255,255,255,.028);
+    color:var(--cream-2);font:inherit;cursor:pointer;transition:.18s;
+  }
+  .day b{font-family:var(--serif);font-size:1rem;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
+  .day .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.9}
+  .day[data-cat="home"]{color:#9fc7b3}
+  .day[data-cat="walk"]{color:#8fb7dd}
+  .day[data-cat="trip"]{color:#e6b567}
+  .day[data-cat="food"]{color:#e39aa1}
+  .day:hover{background:rgba(255,255,255,.07);border-color:rgba(230,181,103,.4)}
+  .day[aria-current="true"]{background:rgba(230,181,103,.16);border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,181,103,.1)}
+  .day.done{opacity:.42}
+  .day.done::after{content:"";position:absolute;inset:auto;left:50%;top:50%;width:18px;height:1px;background:currentColor;transform:translate(-50%,-50%) rotate(-38deg)}
+  .day.today{outline:1px dashed rgba(246,217,164,.55);outline-offset:2px}
+  .day.hide{opacity:.14;pointer-events:none}
+
+  .panel{
+    border:1px solid var(--line);border-radius:var(--r);padding:1.6rem 1.7rem;
+    background:linear-gradient(160deg,rgba(24,39,58,.9),rgba(16,28,44,.75));
+    position:sticky;top:76px;
+  }
+  @media (max-width:880px){.panel{position:static}}
+  .panel .pnum{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--gold-2);margin:0}
+  .panel .pdate{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:.5rem 0 1.2rem}
+  .tag{display:inline-block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:.28rem .7rem;border-radius:999px;border:1px solid currentColor;margin-bottom:.9rem}
+  .panel h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0 0 .6rem;line-height:1.2}
+  .panel p{margin:0;color:var(--cream-2);font-size:.95rem}
+  .panel .when{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:1.1rem}
+  .mark{
+    margin-top:1.4rem;width:100%;justify-content:center;font-size:.82rem;
+    background:transparent;border:1px solid rgba(230,181,103,.4);color:var(--gold-2);
+    padding:.7rem 1rem;border-radius:999px;cursor:pointer;font-family:inherit;transition:.2s;
+  }
+  .mark:hover{background:rgba(230,181,103,.12)}
+  .mark[aria-pressed="true"]{background:rgba(230,181,103,.2);border-color:var(--gold);color:#fff}
+
+  /* ---------- letter ---------- */
+  .letter{font-family:var(--serif);font-size:clamp(1.1rem,2.2vw,1.32rem);line-height:1.75;color:var(--cream-2)}
+  .letter p{margin:0 0 1.2rem}
+  .letter .sign{font-style:italic;color:var(--gold-2);margin-top:2rem}
+
+  footer{border-top:1px solid rgba(230,181,103,.14);padding:2.4rem 0 3rem;color:var(--muted);font-size:.82rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  .heart{position:fixed;pointer-events:none;color:var(--wine);font-size:1.4rem;z-index:60;animation:rise 1.5s ease-out forwards}
+  @keyframes rise{
+    0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}
+    100%{opacity:0;transform:translate(var(--dx),-140px) scale(1.25) rotate(var(--rot))}
+  }
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bulb{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .heart{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">31 · XII</a>
+    <nav class="topnav" aria-label="Разделы">
+      <a href="#invite">Приглашение</a>
+      <a href="#day">31 декабря</a>
+      <a href="#january">Январь</a>
+      <a href="#letter">Письмо</a>
+    </nav>
+  </div>
+</header>
+
+<div class="garland" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <path d="M-20 8 Q 300 62 600 26 T 1220 6" fill="none" stroke="rgba(230,181,103,.45)" stroke-width="1.4"/>
+    <g fill="#f6d9a4">
+      <circle class="bulb" cx="120" cy="30" r="3.4"/><circle class="bulb" cx="240" cy="44" r="3.4"/>
+      <circle class="bulb" cx="360" cy="47" r="3.4"/><circle class="bulb" cx="480" cy="40" r="3.4"/>
+      <circle class="bulb" cx="600" cy="26" r="3.4"/><circle class="bulb" cx="720" cy="20" r="3.4"/>
+      <circle class="bulb" cx="840" cy="17" r="3.4"/><circle class="bulb" cx="960" cy="12" r="3.4"/>
+      <circle class="bulb" cx="1080" cy="8" r="3.4"/>
+    </g>
+  </svg>
+</div>
+
+<main id="top">
+
+  <section class="hero">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="hero-inner wrap">
+      <p class="kicker">Краснодар → дом</p>
+      <h1><span class="thin">тридцать первое</span>31 декабря</h1>
+      <p class="hero-sub">Ты возвращаешься. И я не собираюсь оставлять этот месяц на волю случая.</p>
+      <div class="countdown" id="cd" aria-label="Обратный отсчёт до 31 декабря">
+        <div class="cd"><b id="cd-d">—</b><span>дней</span></div>
+        <div class="cd"><b id="cd-h">—</b><span>часов</span></div>
+        <div class="cd"><b id="cd-m">—</b><span>минут</span></div>
+        <div class="cd"><b id="cd-s">—</b><span>секунд</span></div>
+      </div>
+      <p class="scroll-hint">листай дальше</p>
+    </div>
+  </section>
+
+  <section class="section" id="invite">
+    <div class="wrap reveal">
+      <p class="eyebrow">приглашение</p>
+      <h2>Один вечер я уже забронировал в голове</h2>
+      <p class="lede">Ты прилетишь уставшая, с чемоданом и планами на месяц вперёд. Поэтому первое, что случится, — не разбор вещей и не разговоры про работу, а столик, тишина и мы вдвоём.</p>
+
+      <article class="ticket">
+        <p class="ticket-kicker">приглашение на свидание</p>
+        <h3 class="ticket-title">Кафе, вечер, снег<small>и ни одного телефона на столе</small></h3>
+
+        <div class="perf" role="presentation"></div>
+
+        <dl>
+          <div>
+            <dt>когда</dt>
+            <dd>31 декабря, 19:00<span class="hint">время подгоню под твой рейс</span></dd>
+          </div>
+          <div>
+            <dt>где</dt>
+            <dd>кафе <span class="blank">название</span><span class="hint">впишу, как только забронирую столик у окна — в Златоусте</span></dd>
+          </div>
+          <div>
+            <dt>кто</dt>
+            <dd>ты и я.<span class="hint">больше никого, даже в телефоне</span></dd>
+          </div>
+          <div>
+            <dt>дресс-код</dt>
+            <dd>то, в чём тепло и красиво<span class="hint">шапку не снимать — я серьёзно</span></dd>
+          </div>
+        </dl>
+
+        <div class="ticket-actions">
+          <button class="btn btn-solid" id="yes" type="button">Я приду</button>
+          <a class="btn btn-ghost" href="#january">Что будет потом</a>
+          <p class="ticket-note" id="note" role="status">Значит, я бронирую столик у окна и встречаю тебя с шапкой в руках и термосом в кармане.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="day">
+    <div class="wrap reveal">
+      <p class="eyebrow">31 декабря, по часам</p>
+      <h2>Как пройдёт твой день возвращения</h2>
+      <p class="lede">Всё, что от тебя нужно, — сесть в самолёт. Остальное уже разложено.</p>
+
+      <ol class="tl">
+        <li>
+          <time>14:00</time>
+          <h3>Встречаю</h3>
+          <p>Аэропорт или вокзал — <span class="todo">уточню по билетам</span>. Стою с термосом и, скорее всего, приеду слишком рано.</p>
+        </li>
+        <li>
+          <time>16:30</time>
+          <h3>Домой</h3>
+          <p>Ёлка уже наряжена, мандарины куплены, любимая кружка вымыта. Час на душ, плед и «я никуда не спешу».</p>
+        </li>
+        <li>
+          <time>19:00</time>
+          <h3>Кафе</h3>
+          <p>Столик у окна, твой любимый десерт и разговоры, которые мы откладывали два месяца на «потом».</p>
+        </li>
+        <li>
+          <time>22:00</time>
+          <h3>Пешком домой</h3>
+          <p>По снегу, не спеша, рука в руке. Пять минут пути, которые я растяну до получаса.</p>
+        </li>
+        <li>
+          <time>00:00</time>
+          <h3>Новый год</h3>
+          <p>Куранты, два бокала, ёлка в огнях. И ты рядом — впервые за два месяца по-настоящему рядом.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="january">
+    <div class="wrap reveal">
+      <p class="eyebrow">январь 2027</p>
+      <h2>Тридцать один день. Ни одного пустого</h2>
+      <p class="lede">Два месяца ты жила по расписанию работы. Пусть январь будет расписанием, где главное — мы. Нажми на любой день — там написано, что мы будем делать, и во сколько.</p>
+
+      <div class="board">
+        <div>
+          <div class="filters" role="group" aria-label="Фильтр по типу дня">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">все дни</button>
+            <button class="chip" type="button" data-filter="home" aria-pressed="false">дома</button>
+            <button class="chip" type="button" data-filter="walk" aria-pressed="false">прогулка</button>
+            <button class="chip" type="button" data-filter="trip" aria-pressed="false">выезд</button>
+            <button class="chip" type="button" data-filter="food" aria-pressed="false">вкус</button>
+          </div>
+          <div class="progress">
+            <span id="progress-label">отмечено 0 из 31</span>
+            <span class="bar"><i id="progress-bar"></i></span>
+          </div>
+          <div class="dow" aria-hidden="true">
+            <span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+          </div>
+          <div class="grid" id="grid" role="group" aria-label="Календарь января"></div>
+        </div>
+
+        <aside class="panel" id="panel" aria-live="polite">
+          <p class="pnum" id="p-num">1</p>
+          <p class="pdate" id="p-date">пятница · 1 января</p>
+          <span class="tag" id="p-tag">дома</span>
+          <h3 id="p-title">—</h3>
+          <p id="p-text">—</p>
+          <p class="when" id="p-time">—</p>
+          <button class="mark" id="p-mark" type="button" aria-pressed="false">отметить, что было</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="letter">
+    <div class="narrow reveal">
+      <p class="eyebrow">вместо тоста</p>
+      <div class="letter">
+        <p>Ты уехала в ноябре, и я, честно говоря, думал, что два месяца — это ерунда. Оказалось, это шестьдесят ужинов, которые я ел молча, и шестьдесят вечеров, когда было что рассказать, но некому.</p>
+        <p>Поэтому этот сайт — не открытка. Это мой ответ на вопрос «а что мы будем делать в январе». Тут нет ничего грандиозного: печенье, каток, Таганай, лёд на Тургояке, дурацкие настольные игры и очень много «ничего не делать» рядом.</p>
+        <p>Просто я не хочу, чтобы послезавтрашней работы снова стало больше, чем нас. Тридцать один день. Каждый — про тебя.</p>
+        <p class="sign">Жду тебя 31-го. Прилетай.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Златоуст · январь 2027</span>
+    <span>сделано, чтобы ты улыбнулась</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- countdown ---------- */
+  var target = new Date(2026, 11, 31, 0, 0, 0).getTime();
+  var dEl = document.getElementById("cd-d"), hEl = document.getElementById("cd-h"),
+      mEl = document.getElementById("cd-m"), sEl = document.getElementById("cd-s");
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var diff = target - Date.now();
+    if (diff <= 0){
+      dEl.textContent = "00"; hEl.textContent = "00"; mEl.textContent = "00"; sEl.textContent = "00";
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    dEl.textContent = String(Math.floor(s / 86400));
+    hEl.textContent = pad(Math.floor(s % 86400 / 3600));
+    mEl.textContent = pad(Math.floor(s % 3600 / 60));
+    sEl.textContent = pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- snow ---------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.getElementById("snow");
+  if (canvas && !reduce && canvas.getContext){
+    var ctx = canvas.getContext("2d"), flakes = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size(){
+      var r = canvas.getBoundingClientRect();
+      w = r.width; h = r.height;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(150, Math.max(50, Math.round(w / 11)));
+      flakes = [];
+      for (var i = 0; i < count; i++){
+        flakes.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: 0.7 + Math.random() * 1.9,
+          vy: 0.18 + Math.random() * 0.55,
+          vx: -0.18 + Math.random() * 0.36,
+          a: 0.18 + Math.random() * 0.55,
+          p: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++){
+        var f = flakes[i];
+        f.p += 0.01;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.p) * 0.35;
+        if (f.y > h + 6){ f.y = -6; f.x = Math.random() * w; }
+        if (f.x < -6) f.x = w + 6;
+        if (f.x > w + 6) f.x = -6;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(248,242,230," + f.a + ")";
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    size(); draw();
+    var rt;
+    window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(size, 180); });
+  }
+
+  /* ---------- ticket button ---------- */
+  var yes = document.getElementById("yes"), note = document.getElementById("note");
+  if (yes){
+    yes.addEventListener("click", function(ev){
+      note.classList.add("on");
+      yes.textContent = "Договорились";
+      var r = ev.currentTarget.getBoundingClientRect();
+      for (var i = 0; i < 12; i++){
+        var h = document.createElement("span");
+        h.className = "heart";
+        h.textContent = "♥";
+        h.style.left = (r.left + r.width / 2 - 8) + "px";
+        h.style.top = (r.top - 6) + "px";
+        h.style.setProperty("--dx", (Math.random() * 180 - 90).toFixed(0) + "px");
+        h.style.setProperty("--rot", (Math.random() * 90 - 45).toFixed(0) + "deg");
+        h.style.animationDelay = (i * 45) + "ms";
+        h.style.fontSize = (12 + Math.random() * 16).toFixed(0) + "px";
+        h.style.color = i % 3 === 0 ? "#e6b567" : "#c9586a";
+        document.body.appendChild(h);
+        setTimeout(function(node){ return function(){ node.remove(); }; }(h), 2200);
+      }
+    });
+  }
+
+  /* ---------- plan data ---------- */
+  var CATS = {
+    home: { label: "дома" },
+    walk: { label: "прогулка" },
+    trip: { label: "выезд" },
+    food: { label: "вкус" }
+  };
+
+  var PLAN = [
+    { d:1, cat:"home", time:"весь день", title:"Новый год без будильника",
+      text:"Никаких планов, кроме оливье, ёлки и сериала под пледом. Первый день года положено провести максимально бессмысленно — и это лучшее, что с нами случится." },
+    { d:2, cat:"walk", time:"15:00", title:"Первая прогулка по городу",
+      text:"Городской пруд, ёлка на площади, горячий чай из термоса. Просто идём и разговариваем без спешки, впервые за два месяца." },
+    { d:3, cat:"trip", time:"с утра", title:"Таганай, Большая Каменная река",
+      text:"Лёгкий маршрут, каменная река в снегу, термос и бутерброды в рюкзаке. Одеваемся как на Северный полюс — я предупреждал." },
+    { d:4, cat:"home", time:"вечер", title:"День без телефонов",
+      text:"Складываем телефоны в ящик до утра. Настолки, старые фотографии, разговоры ни о чём. Проверим, помним ли мы, как это." },
+    { d:5, cat:"food", time:"после обеда", title:"Печём печенье",
+      text:"Имбирное, с глазурью, кривое и очень вкусное. Мука будет по всей кухне — я уберу, ты не начинай." },
+    { d:6, cat:"walk", time:"19:00", title:"Каток",
+      text:"Городской каток вечером, когда зажигают гирлянды. Я буду падать красиво, ты — смеяться громко." },
+    { d:7, cat:"home", time:"вечер", title:"Рождество, тихо",
+      text:"Свечи, простой ужин, старый фильм. Никуда не идём и никого не зовём — сегодня только мы." },
+    { d:8, cat:"walk", time:"к закату", title:"Александровская сопка",
+      text:"Поднимаемся к закату, смотрим на город сверху. Пять минут молчания — это нормально, там действительно красиво." },
+    { d:9, cat:"home", time:"вечер", title:"Баня и чай с мёдом",
+      text:"Пар, холодный коридор, потом чай и ничего не делать. Восстанавливаем тебя после Краснодара и меня после твоего отсутствия." },
+    { d:10, cat:"trip", time:"день", title:"Тургояк, лёд и сосны",
+      text:"Едем к озеру: лёд, сосны, воздух, от которого звенит в ушах. Берём термос и фотоаппарат — кадр на память обязателен." },
+    { d:11, cat:"home", time:"весь день", title:"Официально ленивый день",
+      text:"Доставка еды, плед, три серии подряд. Лежим и не оправдываемся. Такие дни тоже нужно планировать." },
+    { d:12, cat:"food", time:"вечер", title:"Ужин из того, что есть",
+      text:"Открываем холодильник и готовим ужин без рецепта. Побеждает тот, чьё блюдо съедят первым." },
+    { d:13, cat:"home", time:"вечер", title:"Старый Новый год",
+      text:"Накрываем стол ещё раз, но уже по-домашнему. Вспоминаем, как встретили год, и загадываем то, что не успели." },
+    { d:14, cat:"walk", time:"день", title:"Незнакомые улицы",
+      text:"Идём в квартал, где никогда не были, и заходим в первую приличную кофейню. Без карты — так интереснее." },
+    { d:15, cat:"home", time:"вечер", title:"Кино друг для друга",
+      text:"Ты выбираешь фильм мне, я — тебе. Смотреть до конца, даже если ужасно. Обсуждение обязательно." },
+    { d:16, cat:"trip", time:"весь день", title:"Миасс или Челябинск",
+      text:"Ледовый городок, кафе, дорога с музыкой и спорами о плейлисте. Полдня в машине — тоже свидание." },
+    { d:17, cat:"food", time:"утро", title:"Завтрак-сюрприз",
+      text:"Кто встал раньше, тот готовит. Меню не согласовывается. Второй завтракает в постели и делает вид, что так и надо." },
+    { d:18, cat:"home", time:"вечер", title:"Список «что хотим в этом году»",
+      text:"Садимся и пишем каждый свой список: поездки, дела, глупости. Потом читаем вслух и ищем пересечения." },
+    { d:19, cat:"walk", time:"день", title:"Клюква, тишина и родник",
+      text:"Короткая прогулка туда, где мало людей и много снега. Набираем воды, дышим, возвращаемся другими." },
+    { d:20, cat:"walk", time:"к закату", title:"Фотосессия на снегу",
+      text:"Штатив, телефон, таймер и полное отсутствие серьёзности. Из тридцати кадров один будет тот самый." },
+    { d:21, cat:"food", time:"вечер", title:"Лепим пельмени вручную",
+      text:"Мука, фарш, споры о форме. Считаем, у кого ровнее, и едим всё без разбора. Это надолго и это правда весело." },
+    { d:22, cat:"home", time:"вечер", title:"Плейлист друг для друга",
+      text:"Собираем по десять песен, слушаем по очереди и танцуем на кухне. Без стеснения — соседи потерпят." },
+    { d:23, cat:"trip", time:"с утра", title:"Двуглавая, если погода",
+      text:"Настоящий зимний выходной: подъём, ветер, вид на хребет. Если метёт — меняем на короткую прогулку и баню, решаем утром." },
+    { d:24, cat:"home", time:"весь день", title:"День-пустота",
+      text:"В календаре специально ничего нет. Делаем только то, что захочется в эту минуту. Это тоже план." },
+    { d:25, cat:"walk", time:"день", title:"Выбираем друг другу книгу",
+      text:"Идём в книжный и ищем книгу для другого. Потом читаем и обсуждаем — как маленький клуб на двоих." },
+    { d:26, cat:"food", time:"вечер", title:"Ужин при свечах дома",
+      text:"Тот же сценарий, что в кафе 31-го, только своими руками: свечи, красивая посуда, никаких телефонов." },
+    { d:27, cat:"home", time:"вечер", title:"Один альбом из всего",
+      text:"Разбираем фотографии и видео за год и собираем один общий альбом. Чтобы через десять лет было что открыть." },
+    { d:28, cat:"walk", time:"перед сном", title:"Двадцать минут без телефонов",
+      text:"Просто выходим и идём. Двадцать минут, зимой, молча или нет — как получится." },
+    { d:29, cat:"home", time:"вечер", title:"Планируем весну",
+      text:"Куда поедем, когда станет теплее, и на что копим. Мечтать с калькулятором — тоже романтика." },
+    { d:30, cat:"trip", time:"весь день", title:"Повторяем лучший день месяца",
+      text:"Выбираем день-фаворит из этого января и проживаем его заново. Только теперь без спешки и с фото." },
+    { d:31, cat:"home", time:"вечер", title:"Итоги месяца",
+      text:"Отмечаем, что получилось, а что перенесём на февраль. И договариваемся, что следующий месяц не будет «потом»." }
+  ];
+
+  var WD = ["понедельник","вторник","среда","четверг","пятница","суббота","воскресенье"];
+  var MONTH = "января";
+
+  var grid = document.getElementById("grid");
+  var panel = {
+    num: document.getElementById("p-num"),
+    date: document.getElementById("p-date"),
+    tag: document.getElementById("p-tag"),
+    title: document.getElementById("p-title"),
+    text: document.getElementById("p-text"),
+    time: document.getElementById("p-time"),
+    mark: document.getElementById("p-mark")
+  };
+  var storeKey = "ny-january-2027-done";
+  var done = {};
+  try {
+    var raw = window.localStorage.getItem(storeKey);
+    if (raw) done = JSON.parse(raw) || {};
+  } catch (e) { done = {}; }
+
+  function save(){
+    try { window.localStorage.setItem(storeKey, JSON.stringify(done)); } catch (e) {}
+  }
+
+  var current = 1;
+
+  function show(day){
+    current = day;
+    var item = PLAN[day - 1];
+    var wdIndex = (4 + day - 1) % 7;
+    panel.num.textContent = String(day);
+    panel.date.textContent = WD[wdIndex] + " · " + day + " " + MONTH;
+    panel.tag.textContent = CATS[item.cat].label;
+    panel.tag.style.color = catColor(item.cat);
+    panel.title.textContent = item.title;
+    panel.text.textContent = item.text;
+    panel.time.textContent = item.time;
+    var isDone = !!done[day];
+    panel.mark.setAttribute("aria-pressed", isDone ? "true" : "false");
+    panel.mark.textContent = isDone ? "было — снять отметку" : "отметить, что было";
+    var buttons = grid.querySelectorAll(".day");
+    for (var i = 0; i < buttons.length; i++){
+      buttons[i].setAttribute("aria-current", Number(buttons[i].dataset.day) === day ? "true" : "false");
+    }
+  }
+
+  function catColor(cat){
+    return cat === "home" ? "#9fc7b3" : cat === "walk" ? "#8fb7dd" : cat === "trip" ? "#e6b567" : "#e39aa1";
+  }
+
+  function build(){
+    var frag = document.createDocumentFragment();
+    var lead = 4;
+    for (var i = 0; i < lead; i++){
+      var sp = document.createElement("span");
+      sp.setAttribute("aria-hidden", "true");
+      frag.appendChild(sp);
+    }
+    PLAN.forEach(function(item){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "day";
+      b.dataset.day = String(item.d);
+      b.dataset.cat = item.cat;
+      b.setAttribute("aria-label", item.d + " января — " + item.title);
+      if (done[item.d]) b.classList.add("done");
+      var n = document.createElement("b");
+      n.textContent = String(item.d);
+      var dot = document.createElement("span");
+      dot.className = "dot";
+      dot.setAttribute("aria-hidden", "true");
+      b.appendChild(n);
+      b.appendChild(dot);
+      b.addEventListener("click", function(){ show(item.d); });
+      frag.appendChild(b);
+    });
+    grid.appendChild(frag);
+
+    var today = new Date();
+    if (today.getFullYear() === 2027 && today.getMonth() === 0){
+      var tb = grid.querySelector('.day[data-day="' + today.getDate() + '"]');
+      if (tb) tb.classList.add("today");
+    }
+  }
+
+  function updateProgress(){
+    var n = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    document.getElementById("progress-label").textContent = "отмечено " + n + " из 31";
+    document.getElementById("progress-bar").style.width = (n / 31 * 100) + "%";
+  }
+
+  build();
+  show(1);
+  updateProgress();
+
+  panel.mark.addEventListener("click", function(){
+    if (done[current]) delete done[current]; else done[current] = true;
+    save();
+    var btn = grid.querySelector('.day[data-day="' + current + '"]');
+    if (btn) btn.classList.toggle("done", !!done[current]);
+    show(current);
+    updateProgress();
+  });
+
+  var chips = document.querySelectorAll(".chip");
+  for (var c = 0; c < chips.length; c++){
+    chips[c].addEventListener("click", function(ev){
+      var f = ev.currentTarget.dataset.filter;
+      for (var i = 0; i < chips.length; i++){
+        chips[i].setAttribute("aria-pressed", chips[i] === ev.currentTarget ? "true" : "false");
+      }
+      var days = grid.querySelectorAll(".day");
+      for (var j = 0; j < days.length; j++){
+        days[j].classList.toggle("hide", f !== "all" && days[j].dataset.cat !== f);
+      }
+    });
+  }
+
+  /* ---------- reveal ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if (!reduce && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08 });
+    for (var k = 0; k < reveals.length; k++) io.observe(reveals[k]);
+  } else {
+    for (var m = 0; m < reveals.length; m++) reveals[m].classList.add("in");
+  }
+})();
+</script>
+</body>
+</html>
